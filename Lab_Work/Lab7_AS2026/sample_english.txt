@@ -1,0 +1,21 @@
+Greedy algorithms build a solution one step at a time, and at every step they take whatever
+choice looks best right now. They never go back to reconsider an earlier decision. This makes them
+simple and fast, but it also means that a greedy rule must be proved correct before it can be trusted.
+The usual proof is an exchange argument: take any optimal solution, and show that swapping its first
+choice for the greedy choice cannot make it worse.
+
+Activity selection is the classic example. Given a set of activities with start and finish times, we
+want to schedule as many as possible in one room. Choosing the activity that finishes first leaves the
+most room for the others, and this rule is always optimal. Choosing the activity that starts first, or
+the one that is shortest, sounds just as sensible but fails on small inputs that are easy to find by
+random testing.
+
+Huffman coding is another greedy algorithm. It repeatedly merges the two least frequent symbols into a
+new node, so rare characters end up deep in the tree with long codes while common characters stay near
+the root with short codes. The result is a prefix code, which means that no code word is the beginning
+of another one, and therefore a stream of bits can be decoded without any separators.
+
+Dijkstra's algorithm and the algorithms of Prim and Kruskal follow the same pattern on graphs. Each of
+them repeatedly takes the cheapest available edge or vertex, and each depends on a property of the
+problem that makes the local choice safe. With a negative edge weight the property behind Dijkstra's
+algorithm no longer holds, and the algorithm can return a wrong answer.

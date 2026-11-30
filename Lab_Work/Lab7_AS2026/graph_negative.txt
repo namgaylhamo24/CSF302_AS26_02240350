@@ -1,0 +1,5 @@
+# a graph with ONE negative edge (2 -> 1 has weight -3)
+3 3
+0 1 4
+0 2 5
+2 1 -3
